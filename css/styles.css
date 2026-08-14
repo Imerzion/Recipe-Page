@@ -1,0 +1,333 @@
+/* ==========================================
+   FONT IMPORTS
+   ========================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&family=Young+Serif&display=swap");
+
+/* ==========================================
+   CUSTOM PROPERTIES
+   ========================================== */
+
+:root {
+  --white: hsl(0, 0%, 100%);
+
+  --stone-100: hsl(30, 54%, 90%);
+  --stone-150: hsl(30, 18%, 87%);
+  --stone-600: hsl(30, 10%, 34%);
+  --stone-900: hsl(24, 5%, 18%);
+
+  --brown-800: hsl(14, 45%, 36%);
+
+  --rose-800: hsl(332, 51%, 32%);
+  --rose-50: hsl(330, 100%, 98%);
+}
+
+/* ==========================================
+   RESET
+   ========================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* ==========================================
+   BASE
+   ========================================== */
+
+body {
+  min-height: 100vh;
+  font-family: "Outfit", sans-serif;
+  color: var(--stone-600);
+  background-color: var(--white);
+}
+
+/* ==========================================
+   RECIPE PAGE
+   ========================================== */
+
+.recipe-page {
+  width: 100%;
+}
+
+.recipe-content {
+  padding: 2.5rem 2rem;
+}
+
+/* ==========================================
+   BANNER
+   ========================================== */
+
+.recipe-banner {
+  width: 100%;
+}
+
+.recipe-banner__image {
+  width: 100%;
+}
+
+/* ==========================================
+   HEADER
+   ========================================== */
+
+.recipe-header {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.recipe-title {
+  font-family: "Young Serif", serif;
+  font-size: 2.25rem;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--stone-900);
+}
+
+.recipe-description {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+/* ==========================================
+   PREPARATION
+   ========================================== */
+
+.preparation-section {
+  margin-top: 2rem;
+  padding: 1.5rem;
+  background-color: var(--rose-50);
+  border-radius: 0.75rem;
+}
+
+.preparation-heading {
+  padding-bottom: 1rem;
+  font-size: 1.25rem;
+  color: var(--rose-800);
+}
+
+.preparation-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  color: var(--stone-600);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.preparation-list li {
+  position: relative;
+  padding-left: 2rem;
+  list-style: none;
+}
+
+.preparation-list li::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0.5rem;
+  width: 0.375rem;
+  height: 0.375rem;
+  background-color: var(--rose-800);
+  border-radius: 50%;
+  transform: translateY(-50%);
+}
+
+/* ==========================================
+   SHARED SECTION STYLES
+   ========================================== */
+
+.section-heading {
+  margin-bottom: 1.5rem;
+  font-family: "Young Serif", serif;
+  font-size: 1.75rem;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--brown-800);
+}
+
+/* ==========================================
+   INGREDIENTS
+   ========================================== */
+
+.ingredients-section {
+  padding: 2rem 0;
+}
+
+.ingredients-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  color: var(--stone-600);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.ingredients-list li {
+  position: relative;
+  padding-left: 2rem;
+  list-style: none;
+}
+
+.ingredients-list li::before {
+  content: "";
+  position: absolute;
+  top: 0.7rem;
+  left: 0.5rem;
+  width: 0.375rem;
+  height: 0.375rem;
+  background-color: var(--rose-800);
+  border-radius: 50%;
+}
+
+/* ==========================================
+   DIVIDER
+   ========================================== */
+
+.divider {
+  border: 0;
+  border-top: 1px solid var(--stone-150);
+}
+
+/* ==========================================
+   INSTRUCTIONS
+   ========================================== */
+
+.instructions-section {
+  padding: 2rem 0;
+}
+
+.instructions-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0;
+  counter-reset: item;
+  list-style: none;
+  color: var(--stone-600);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.instructions-list li {
+  position: relative;
+  padding-left: 2rem;
+  counter-increment: item;
+}
+
+.instructions-list li::before {
+  content: counter(item) ".";
+  position: absolute;
+  top: 0;
+  left: 0;
+  color: var(--rose-800);
+  font-weight: 700;
+}
+
+.instructions-list strong,
+.preparation-list strong {
+  font-weight: 700;
+}
+
+/* ==========================================
+   NUTRITION
+   ========================================== */
+
+.nutrition-section {
+  margin-top: 2rem;
+}
+
+.nutrition-description {
+  margin-bottom: 1.5rem;
+  line-height: 1.5;
+}
+
+.nutrition-table {
+  width: 100%;
+  border-collapse: collapse;
+  line-height: 1.5;
+}
+
+.nutrition-table td {
+  padding: 0.75rem 0;
+}
+
+.nutrition-table tr:first-child td {
+  padding-top: 0;
+}
+
+.nutrition-table tr:last-child td {
+  padding-bottom: 0;
+}
+
+.nutrition-table tr:not(:last-child) td {
+  border-bottom: 1px solid var(--stone-150);
+}
+
+.nutrition-value {
+  font-weight: 700;
+  color: var(--rose-800);
+}
+
+/* ==========================================
+   ATTRIBUTION
+   ========================================== */
+
+.attribution {
+  padding: 1rem;
+  font-size: 0.6875rem;
+  text-align: center;
+}
+
+.attribution a {
+  color: hsl(228, 45%, 44%);
+}
+
+/* ==========================================
+   WIDER SCREENS
+   ========================================== */
+
+@media (min-width: 48rem) {
+  body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: var(--stone-100);
+    padding: 5rem 0;
+  }
+
+  .recipe-page {
+    max-width: 46rem;
+    background-color: var(--white);
+    border-radius: 1.5rem;
+    overflow: hidden;
+  }
+
+  .recipe-banner {
+    padding: 2.5rem 2.5rem 0;
+  }
+
+  .recipe-banner__image {
+    border-radius: 0.75rem;
+  }
+
+  .recipe-content {
+    padding: 2.5rem;
+  }
+
+  .recipe-title {
+    font-size: 2.5rem;
+  }
+}
